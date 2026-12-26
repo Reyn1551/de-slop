@@ -36,7 +36,8 @@ export const CONTEXT_ROT_RULE_IDS = Object.keys(CONTEXT_ROT_RULES) as ContextRot
 const AGENT_CONFIG = /(?:^|\/)(?:AGENTS|CLAUDE|GEMINI|\.cursorrules|\.windsurfrules|\.clinerules)(?:\.md)?$/i;
 
 export function isAgentConfig(filePath: string): boolean {
-  return AGENT_CONFIG.test(filePath) || /(?:^|\/)\.github\/copilot-instructions\.md$/.test(filePath);
+  const normalized = filePath.replace(/\\/g, '/');
+  return AGENT_CONFIG.test(normalized) || /(?:^|\/)\.github\/copilot-instructions\.md$/.test(normalized);
 }
 
 function locatorFor(code: string): TextLocator {

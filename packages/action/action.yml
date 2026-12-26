@@ -1,5 +1,5 @@
 name: de-slop
-description: Anti AI-slop checks: slop scan, test-lock, package-gate, prose, accessibility, degradation
+description: "Anti AI-slop checks: slop scan, test-lock, package-gate, prose, accessibility, degradation"
 author: Reyn1551
 branding:
   icon: shield

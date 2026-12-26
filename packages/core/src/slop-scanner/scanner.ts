@@ -36,7 +36,8 @@ export class ParseSession {
   }
 
   private pathFor(filePath: string): string {
-    return `/slop-scan/${this.slot++}/${filePath.replace(/^\/+/, '')}`;
+    const normalized = filePath.replace(/\\/g, '/').replace(/^([a-zA-Z]):/, '$1').replace(/^\/+/, '');
+    return `/slop-scan/${this.slot++}/${normalized}`;
   }
 
   /** Parse every source in one snapshot. Returns a map from file path to tree. */

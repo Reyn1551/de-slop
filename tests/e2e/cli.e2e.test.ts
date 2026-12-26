@@ -211,7 +211,8 @@ describe('cli e2e', () => {
     const dir = mkdtempSync(join(tmpdir(), 'deslop-rulesync-'));
     const regenerated = join(dir, 'RULES.md');
     runCli(['rules', '--write', regenerated]);
-    expect(readFileSync(regenerated, 'utf8')).toBe(before);
+    const actual = readFileSync(regenerated, 'utf8').replace(/\r\n/g, '\n');
+    expect(actual).toBe(before.replace(/\r\n/g, '\n'));
     rmSync(dir, { recursive: true, force: true });
   });
 
